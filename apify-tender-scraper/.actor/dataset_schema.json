@@ -1,0 +1,26 @@
+{
+    "actorSpecification": 1,
+    "views": {
+        "overview": {
+            "title": "Tenders",
+            "transformation": {
+                "fields": ["title", "buyer", "country", "deadline", "daysLeft", "value", "currency", "category", "source", "url"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "title": { "label": "Title" },
+                    "buyer": { "label": "Buyer" },
+                    "country": { "label": "Country" },
+                    "deadline": { "label": "Deadline", "format": "date" },
+                    "daysLeft": { "label": "Days left", "format": "number" },
+                    "value": { "label": "Value", "format": "number" },
+                    "currency": { "label": "Currency" },
+                    "category": { "label": "Category" },
+                    "source": { "label": "Portal" },
+                    "url": { "label": "Link", "format": "link" }
+                }
+            }
+        }
+    }
+}

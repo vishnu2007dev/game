@@ -1,0 +1,92 @@
+{
+    "title": "Public Tender Monitor input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "keywords": {
+            "title": "Keywords",
+            "type": "array",
+            "description": "Return tenders that mention any of these words or phrases (whole word match, any case). Leave empty for everything.",
+            "editor": "stringList",
+            "prefill": ["software", "cloud"]
+        },
+        "excludeKeywords": {
+            "title": "Exclude keywords",
+            "type": "array",
+            "description": "Drop tenders that mention any of these words or phrases.",
+            "editor": "stringList"
+        },
+        "sources": {
+            "title": "Portals",
+            "type": "array",
+            "description": "Which official portals to read.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": ["eu-ted", "uk-fts", "za-etenders"],
+                "enumTitles": ["EU: TED (all EU and EEA countries)", "UK: Find a Tender", "South Africa: eTenders"]
+            },
+            "default": ["eu-ted", "uk-fts", "za-etenders"]
+        },
+        "countries": {
+            "title": "Countries",
+            "type": "array",
+            "description": "Two letter country codes, for example DE, FR, IE, GB, ZA. Leave empty for all countries the selected portals cover.",
+            "editor": "stringList"
+        },
+        "cpvPrefixes": {
+            "title": "CPV code prefixes",
+            "type": "array",
+            "description": "Keep tenders whose CPV codes start with any of these, for example 72 (IT services) or 45 (construction work). South Africa publishes no CPV codes, so its tenders are not filtered by this.",
+            "editor": "stringList"
+        },
+        "publishedWithinDays": {
+            "title": "Published in the last N days",
+            "type": "integer",
+            "description": "How far back to look. For a daily schedule with monitor mode, 3 is plenty.",
+            "minimum": 1,
+            "maximum": 90,
+            "default": 7
+        },
+        "onlyOpen": {
+            "title": "Only tenders still open",
+            "type": "boolean",
+            "description": "Skip tenders whose submission deadline has passed. Tenders with no published deadline are kept.",
+            "default": true
+        },
+        "minValue": {
+            "title": "Minimum estimated value",
+            "type": "integer",
+            "description": "In the tender's own currency (EUR, GBP, ZAR, SEK and so on). Tenders without a published value are dropped when this is set.",
+            "minimum": 0
+        },
+        "onlyNew": {
+            "title": "Monitor mode: only new tenders",
+            "type": "boolean",
+            "description": "Remember what earlier runs returned and output only tenders you have not seen before. Use it with a schedule to get a daily feed of new leads, and pay only for new ones.",
+            "default": false,
+            "sectionCaption": "Monitoring"
+        },
+        "monitorName": {
+            "title": "Monitor name",
+            "type": "string",
+            "description": "Separate monitors keep separate memories. Use one name per search you schedule.",
+            "editor": "textfield",
+            "default": "default"
+        },
+        "broadKeywordSearch": {
+            "title": "Broad keyword search for TED",
+            "type": "boolean",
+            "description": "Off: a TED notice must mention a keyword in its title or description. On: TED's own full text search is trusted, which finds matches in every language of a notice but also many loose ones.",
+            "default": false,
+            "sectionCaption": "Advanced"
+        },
+        "maxItems": {
+            "title": "Maximum tenders",
+            "type": "integer",
+            "description": "Stop after this many tenders in total.",
+            "minimum": 1,
+            "default": 500
+        }
+    }
+}
